@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ker Guo Chang — Industrial Trainee (Information Technology)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A19;
+    --paper:#F2F4F1;
+    --paper-raised:#FFFFFF;
+    --accent:#1F8A70;
+    --accent-soft:#DCEEE6;
+    --slate:#55646A;
+    --line:#D7DCD7;
+    --mono: 'JetBrains Mono', monospace;
+    --body: 'Work Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:64px 24px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, rgba(31,138,112,0.10), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:880px;
+    margin:0 auto;
+    position:relative;
+  }
+  .terminal{
+    background:#0A1413;
+    border:1px solid rgba(220,238,230,0.15);
+    border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 14px;
+    background:rgba(255,255,255,0.03);
+    border-bottom:1px solid rgba(220,238,230,0.10);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#E4726B;}
+  .dot.y{background:#E3B341;}
+  .dot.g{background:#3FB27F;}
+  .terminal-title{
+    margin-left:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:rgba(242,244,241,0.5);
+  }
+  .terminal-body{
+    padding:28px 24px 32px;
+    font-family:var(--mono);
+    font-size:15px;
+  }
+  .avatar-wrap{margin-bottom:20px;}
+  .avatar-img{
+    width:84px;height:84px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--accent);
+    display:block;
+  }
+  .avatar-fallback{
+    display:none;
+    width:84px;height:84px;
+    border-radius:50%;
+    border:1.5px dashed rgba(220,238,230,0.35);
+    background:rgba(255,255,255,0.03);
+    color:rgba(242,244,241,0.5);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    text-align:center;
+  }
+  .avatar-fallback span{
+    font-family:var(--mono);
+    font-size:9px;
+    line-height:1.3;
+    max-width:70px;
+  }
+  .term-out{
+    margin:0 0 10px;
+    font-size:clamp(30px,5.5vw,48px);
+    font-weight:700;
+    color:var(--paper);
+    letter-spacing:-0.02em;
+  }
+  .term-role{
+    font-size:clamp(15px,2.2vw,19px);
+    color:var(--accent-soft);
+    margin:0 0 28px;
+    font-weight:500;
+  }
+  .cursor{
+    display:inline-block;
+    width:9px;height:1.1em;
+    background:var(--accent);
+    margin-left:4px;
+    vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:rgba(242,244,241,0.75);
+  }
+  .contact-row span{display:flex;align-items:center;gap:8px;}
+  .contact-row svg{flex:none;opacity:0.85;}
+  .contact-row a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(220,238,230,0.4);}
+  .contact-row a:hover{color:var(--accent-soft);border-color:var(--accent-soft);}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:880px;margin:0 auto;padding:56px 24px 100px;}
+  section{margin-bottom:56px;}
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .eyebrow-num{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    color:var(--paper-raised);
+    background:var(--accent);
+    padding:4px 9px;
+    border-radius:5px;
+    letter-spacing:0.03em;
+  }
+  .eyebrow-label{
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:0.09em;
+  }
+  .eyebrow-line{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  h2.section-title{
+    font-family:var(--mono);
+    font-size:clamp(20px,2.6vw,26px);
+    font-weight:700;
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px 24px;
+    margin-bottom:14px;
+  }
+  .edu-top{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .edu-year{font-family:var(--mono);font-size:13px;color:var(--slate);}
+  .edu-inst{font-weight:600;font-size:16px;}
+  .edu-qual{color:var(--slate);font-size:14.5px;margin:2px 0 10px;}
+  .edu-badges{display:flex;flex-wrap:wrap;gap:8px;}
+  .badge{
+    font-family:var(--mono);
+    font-size:12px;
+    background:var(--accent-soft);
+    color:#0E5B48;
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .placeholder{color:#B4593F;background:#FBEAE4;font-style:normal;}
+
+  /* ---------- LINKS / CERTIFICATES ---------- */
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:14px;
+  }
+  .link-card{
+    display:block;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 18px 16px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .link-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .link-card .lc-label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    display:block;
+    margin-bottom:6px;
+  }
+  .link-card .lc-name{font-weight:600;font-size:15px;margin-bottom:4px;}
+  .link-card .lc-arrow{font-family:var(--mono);font-size:13px;color:var(--slate);}
+  .link-note{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--slate);
+    margin-top:14px;
+    padding:12px 14px;
+    background:var(--accent-soft);
+    border-radius:8px;
+    color:#0E5B48;
+  }
+
+  /* ---------- COURSES ---------- */
+  .chip-cloud{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13.5px;
+    padding:7px 13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--paper-raised);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border-left:2px solid var(--accent);
+    padding:2px 0 2px 20px;
+    margin-bottom:26px;
+  }
+  .project:last-child{margin-bottom:0;}
+  .project-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+  .project-title{font-weight:600;font-size:16px;}
+  .project-sem{font-family:var(--mono);font-size:12px;color:var(--slate);}
+  .project ul{margin:6px 0 0;padding-left:18px;color:var(--slate);font-size:14.5px;}
+  .project li{margin-bottom:4px;}
+
+  /* ---------- CO-CURRICULAR ---------- */
+  .cocurr-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+  }
+  .cocurr-role{font-weight:600;margin-bottom:8px;}
+  .cocurr-card ul{margin:0;padding-left:18px;color:var(--slate);font-size:14.5px;}
+  .cocurr-card li{margin-bottom:4px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-block{margin-bottom:26px;}
+  .skill-block h3{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin:0 0 14px;
+  }
+  .skill-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+  .skill-name{width:190px;flex:none;font-size:14px;}
+  .skill-bar{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .skill-fill{height:100%;background:var(--accent);border-radius:4px;width:0;transition:width 1s ease;}
+
+  /* ---------- PERSONAL DETAILS ---------- */
+  .pd-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+  }
+  .pd-item{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+  }
+  .pd-label{font-family:var(--mono);font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;}
+  .pd-value{font-size:14.5px;font-weight:500;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:rgba(242,244,241,0.7);
+    padding:32px 24px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  footer a{color:var(--accent-soft);}
+
+  @media (max-width:600px){
+    .skill-name{width:130px;font-size:13px;}
+    main{padding:40px 18px 80px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+    .skill-fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">guochang — profile</span>
+      </div>
+      <div class="terminal-body">
+        <div class="avatar-wrap">
+          <img class="avatar-img" src="profile.jpg" alt="Ker Guo Chang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="avatar-fallback">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Add profile.jpg</span>
+          </div>
+        </div>
+        <p class="term-out">Ker Guo Chang</p>
+        <p class="term-role">Industrial Trainee — Information Technology<span class="cursor"></span></p>
+        <div class="contact-row">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+            <a href="mailto:kerguochang1@gmail.com">kerguochang1@gmail.com</a>
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.65 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.42a2 2 0 0 1 2.11-.45c.86.31 1.75.53 2.65.65A2 2 0 0 1 22 16.92z"/></svg>
+            012-5689259 / 011-16722101
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            No 18 Parit Sikom, Kayu Ara Pasong, 82000 Pontian, Johor
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="eyebrow"><span class="eyebrow-num">01</span><span class="eyebrow-label">EDUCATION</span><span class="eyebrow-line"></span></div>
+    <div class="edu-card">
+      <div class="edu-top">
+        <span class="edu-inst">Politeknik Sultan Mizan Zainal Abidin</span>
+        <span class="edu-year">2024 – Present</span>
+      </div>
+      <p class="edu-qual">Diploma in Information Technology</p>
+      <div class="edu-badges">
+        <span class="badge">CGPA 3.97 / 4.00</span>
+        <span class="badge">Anugerah Ketua Jabatan — All Semesters</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES & RESULTS -->
+  <section id="certificates">
+    <div class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-label">CERTIFICATES &amp; RESULTS</span><span class="eyebrow-line"></span></div>
+    <h2 class="section-title">View my documents</h2>
+    <div class="link-grid" style="margin-top:16px;">
+      <a class="link-card" href="https://online.fliphtml5.com/skmwj/dhfq/" target="_blank" rel="noopener">
+        <span class="lc-label">Transcript</span>
+        <span class="lc-name">Diploma Result</span>
+        <span class="lc-arrow">View my document ↗</span>
+      </a>
+      <a class="link-card" href="https://online.fliphtml5.com/skmwj/dyxu/" target="_blank" rel="noopener">
+        <span class="lc-label">Certificate</span>
+        <span class="lc-name">Certification</span>
+        <span class="lc-arrow">View my document ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- COURSEWORK -->
+  <section id="coursework">
+    <div class="eyebrow"><span class="eyebrow-num">03</span><span class="eyebrow-label">RELEVANT COURSEWORK</span><span class="eyebrow-line"></span></div>
+    <div class="chip-cloud">
+      <span class="chip">Python Programming</span>
+      <span class="chip">Java-Based Application Development</span>
+      <span class="chip">Full Stack Web Development</span>
+      <span class="chip">Mobile Application Development</span>
+      <span class="chip">Database Fundamentals</span>
+      <span class="chip">Network and Data Communication</span>
+      <span class="chip">Cybersecurity Fundamentals</span>
+      <span class="chip">Computer Network Security</span>
+      <span class="chip">Server Administration</span>
+      <span class="chip">Cloud Computing</span>
+      <span class="chip">Operating Systems</span>
+      <span class="chip">Web Design Technology</span>
+      <span class="chip">User Experience Fundamentals</span>
+      <span class="chip">System Analysis and Design Fundamentals</span>
+      <span class="chip">Object Oriented Programming</span>
+      <span class="chip">Digital Multimedia</span>
+      <span class="chip">Business Intelligence</span>
+      <span class="chip">Integrated Project (AI-Powered Chatbot)</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow"><span class="eyebrow-num">04</span><span class="eyebrow-label">ACADEMIC PROJECT EXPERIENCE</span><span class="eyebrow-line"></span></div>
+    <h2 class="section-title" style="margin-bottom:20px;">Politeknik Sultan Mizan Zainal Abidin</h2>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">AI-Powered Campus Q&amp;A Chatbot using Retrieval-Augmented Generation (RAG)</span>
+        <span class="project-sem">Semester 5 — Current</span>
+      </div>
+      <ul>
+        <li>Developing an AI-powered chatbot to answer campus-related questions using RAG.</li>
+        <li>Responsible for designing and implementing the RAG pipeline.</li>
+        <li>Integrating the chatbot with a knowledge database.</li>
+        <li>Testing and evaluating system performance.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Full Stack Web Development</span>
+        <span class="project-sem">Semester 4</span>
+      </div>
+      <ul>
+        <li>Developed a complete web application using full stack technologies.</li>
+        <li>Designed front-end and back-end components with database integration.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Mobile Application Development</span>
+        <span class="project-sem">Semester 4</span>
+      </div>
+      <ul>
+        <li>Created a mobile application with user interface design and application logic implementation.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Object Oriented Programming</span>
+        <span class="project-sem">Semester 2</span>
+      </div>
+      <ul>
+        <li>Developed object-oriented programs using Java.</li>
+        <li>Applied OOP concepts: inheritance, polymorphism, and encapsulation.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Web Design Technology</span>
+        <span class="project-sem">Semester 3</span>
+      </div>
+      <ul>
+        <li>Designed and developed responsive websites using HTML, CSS, and other web technologies.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Database Fundamentals</span>
+        <span class="project-sem">Semester 2</span>
+      </div>
+      <ul>
+        <li>Designed and implemented database systems using MySQL and SQL Server.</li>
+        <li>Created ER diagrams, wrote SQL queries, and managed database operations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CO-CURRICULAR -->
+  <section id="cocurricular">
+    <div class="eyebrow"><span class="eyebrow-num">05</span><span class="eyebrow-label">CO-CURRICULAR &amp; LEADERSHIP</span><span class="eyebrow-line"></span></div>
+    <div class="cocurr-card">
+      <p class="pd-label" style="margin-bottom:8px;">Politeknik Sultan Mizan Zainal Abidin</p>
+      <p class="cocurr-role">EXCO Akademik dan Latihan — Student Representative Council (JPP), Semester 4</p>
+      <ul>
+        <li>Coordinated academic-related matters and industrial training (LI) affairs for students.</li>
+        <li>Acted as a bridge between students and academic administration.</li>
+        <li>Organized academic workshops and training programs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow"><span class="eyebrow-num">06</span><span class="eyebrow-label">SKILLS &amp; STRENGTHS</span><span class="eyebrow-line"></span></div>
+
+    <div class="skill-block">
+      <h3>Technical Skills</h3>
+      <div class="skill-row"><span class="skill-name">Java</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">C++</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">HTML / CSS</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Full Stack Web Dev</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Mobile App Dev</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">MySQL / SQL Server</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Server Administration</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Cloud Computing</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Network Security</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">MS Office</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+    </div>
+
+    <div class="skill-block">
+      <h3>Languages</h3>
+      <div class="skill-row"><span class="skill-name">Malay</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">English</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Chinese</span><div class="skill-bar"><div class="skill-fill" data-level="100"></div></div></div>
+    </div>
+  </section>
+
+  <!-- PERSONAL DETAILS -->
+  <section id="personal">
+    <div class="eyebrow"><span class="eyebrow-num">07</span><span class="eyebrow-label">PERSONAL DETAILS</span><span class="eyebrow-line"></span></div>
+    <div class="pd-grid">
+      <div class="pd-item"><div class="pd-label">Date of Birth</div><div class="pd-value">15 November 2004</div></div>
+      <div class="pd-item"><div class="pd-label">Gender</div><div class="pd-value">Male</div></div>
+      <div class="pd-item"><div class="pd-label">Status</div><div class="pd-value">Single</div></div>
+      <div class="pd-item"><div class="pd-label">Nationality</div><div class="pd-value">Malaysian</div></div>
+      <div class="pd-item"><div class="pd-label">Race</div><div class="pd-value">Chinese</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Ker Guo Chang &nbsp;·&nbsp; <a href="mailto:kerguochang1@gmail.com">kerguochang1@gmail.com</a> &nbsp;·&nbsp; 012-5689259
+</footer>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bars = document.querySelectorAll('.skill-fill');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        el.style.width = reduced ? el.dataset.level + '%' : '0%';
+        requestAnimationFrame(()=>{ el.style.width = el.dataset.level + '%'; });
+        io.unobserve(el);
+      }
+    });
+  }, {threshold:0.3});
+  bars.forEach(b=>io.observe(b));
+</script>
+
+</body>
+</html>
